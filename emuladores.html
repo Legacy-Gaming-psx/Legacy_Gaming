@@ -1,67 +1,488 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Legacy Gaming - Emuladores</title>
+    <meta name="theme-color" content="#050505">
+
+    <title>Legacy Gaming - Emuladores PS1</title>
+
     <style>
+        :root {
+            --green: #00ff66;
+            --green-soft: rgba(0, 255, 102, 0.12);
+            --black: #050505;
+            --panel: #101014;
+            --white: #ffffff;
+            --gray: #b5b5b5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background-color: #050505;
-            color: #00ff66;
+            background:
+                radial-gradient(ellipse at top, #102016 0%, transparent 55%),
+                var(--black);
+            color: var(--green);
             font-family: 'Courier New', Courier, monospace;
             margin: 0;
-            padding: 0;
+            min-height: 100vh;
         }
+
+        /* CABECERA */
+
         header {
-            background: rgba(0, 0, 0, 0.95);
-            border-bottom: 2px solid #00ff66;
-            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.96);
+            border-bottom: 2px solid var(--green);
+            padding: 14px 25px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             position: sticky;
             top: 0;
             z-index: 1000;
+            box-shadow: 0 4px 18px rgba(0,255,102,0.10);
         }
-        .logo-container { font-weight: bold; font-size: 1.2em; color: #fff; letter-spacing: 2px; }
-        .logo-container span { color: #00ff66; }
-        nav ul { list-style: none; display: flex; gap: 15px; margin: 0; padding: 0; flex-wrap: wrap; }
-        nav ul li a { color: #00ff66; text-decoration: none; font-weight: bold; font-size: 0.85em; padding: 5px 8px; border: 1px solid transparent; transition: 0.3s; }
-        nav ul li a:hover { border: 1px solid #00ff66; background: rgba(0, 255, 102, 0.1); border-radius: 3px; }
-        main { padding: 30px 20px; max-width: 1100px; margin: 0 auto; }
-        .section-title { color: #fff; font-size: 1.5em; border-bottom: 1px solid #00ff66; padding-bottom: 10px; margin-bottom: 25px; letter-spacing: 1px; }
-        .content-box { background: rgba(0, 0, 0, 0.65); border: 1px solid #00ff66; padding: 25px; border-radius: 6px; }
-        .content-box p { color: #cccccc; font-size: 0.9em; line-height: 1.6; }
+
+        .logo-container {
+            color: var(--white);
+            font-size: 1.3em;
+            font-weight: bold;
+            letter-spacing: 2px;
+            white-space: nowrap;
+        }
+
+        .logo-container span {
+            color: var(--green);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li {
+            position: relative;
+        }
+
+        nav ul li a {
+            display: block;
+            color: var(--green);
+            text-decoration: none;
+            font-size: 0.85em;
+            font-weight: bold;
+            padding: 9px 12px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            transition: 0.25s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a:focus-visible {
+            border-color: var(--green);
+            background: var(--green-soft);
+            color: var(--white);
+            outline: none;
+        }
+
+        /* SUBMENÚ */
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 210px;
+            padding: 7px 0;
+            background: #080808;
+            border: 1px solid var(--green);
+            border-radius: 5px;
+            box-shadow: 0 8px 22px rgba(0,255,102,0.18);
+            z-index: 1100;
+        }
+
+        nav ul li:hover > .dropdown-menu,
+        nav ul li:focus-within > .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu li a {
+            padding: 11px 15px;
+            font-size: 0.78em;
+            border: none;
+            border-radius: 0;
+            white-space: nowrap;
+        }
+
+        .dropdown-menu li a:hover {
+            background: var(--green);
+            color: #000;
+        }
+
+        /* CONTENIDO */
+
+        main {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 35px 25px;
+        }
+
+        .page-banner {
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(0,255,102,0.09),
+                    rgba(0,0,0,0.95) 65%
+                );
+            border: 1px solid var(--green);
+            border-radius: 9px;
+            padding: 30px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 0 20px rgba(0,255,102,0.08);
+        }
+
+        .page-banner h1 {
+            color: var(--white);
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            letter-spacing: 2px;
+            margin: 0 0 12px;
+        }
+
+        .page-banner p {
+            color: var(--gray);
+            line-height: 1.7;
+            font-size: 0.9em;
+            margin: 0 auto;
+            max-width: 750px;
+        }
+
+        .section-title {
+            color: var(--green);
+            font-size: 1.2em;
+            letter-spacing: 2px;
+            border-bottom: 1px solid var(--green);
+            padding-bottom: 12px;
+            margin: 35px 0 25px;
+        }
+
+        /* APARTADOS */
+
+        .emulator-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .emulator-card {
+            background: var(--panel);
+            border: 1px solid rgba(0,255,102,0.65);
+            border-radius: 8px;
+            padding: 23px;
+            min-width: 0;
+            transition: 0.3s ease;
+        }
+
+        .emulator-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--white);
+            box-shadow: 0 0 18px rgba(0,255,102,0.16);
+        }
+
+        .emulator-card h2 {
+            color: var(--white);
+            font-size: 1.1rem;
+            line-height: 1.4;
+            margin: 0 0 13px;
+        }
+
+        .emulator-card p {
+            color: var(--gray);
+            font-size: 0.86rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .card-label {
+            display: inline-block;
+            color: var(--green);
+            background: var(--green-soft);
+            border: 1px solid var(--green);
+            border-radius: 4px;
+            padding: 5px 9px;
+            font-size: 0.68rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+        }
+
+        /* INFORMACIÓN */
+
+        .info-box {
+            background: rgba(0,0,0,0.65);
+            border: 1px solid rgba(0,255,102,0.5);
+            border-radius: 8px;
+            padding: 22px;
+            margin-top: 28px;
+        }
+
+        .info-box h2 {
+            color: var(--green);
+            font-size: 1rem;
+            margin: 0 0 12px;
+        }
+
+        .info-box p {
+            color: var(--gray);
+            font-size: 0.85rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .info-box a {
+            color: var(--green);
+            text-decoration: none;
+        }
+
+        .info-box a:hover {
+            color: var(--white);
+            text-decoration: underline;
+        }
+
+        /* PIE */
+
+        footer {
+            margin-top: 45px;
+            padding: 22px 15px;
+            border-top: 1px solid rgba(0,255,102,0.4);
+            text-align: center;
+            color: #777;
+            font-size: 0.78em;
+        }
+
+        footer span {
+            color: var(--green);
+        }
+
+        /* TABLETAS */
+
+        @media (max-width: 900px) {
+            header {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .emulator-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* TELÉFONOS */
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                padding: 14px 10px;
+                gap: 12px;
+            }
+
+            nav {
+                width: 100%;
+            }
+
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+
+            nav ul li a {
+                padding: 9px 8px;
+                font-size: 0.76em;
+            }
+
+            main {
+                padding: 22px 12px;
+            }
+
+            .page-banner {
+                padding: 25px 14px;
+            }
+
+            .emulator-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .emulator-card {
+                padding: 18px;
+            }
+
+            .info-box {
+                padding: 17px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
     </style>
 </head>
-<body>
-    <header>
-    <div class="logo-container">LEGACY<span>GAMING</span></div>
-    <nav>
-        <ul>
-            <li><a href="index.html">INICIO</a></li>
-            
-            <!-- MENÚ DESPLEGABLE UNIFICADO -->
-            <li>
-                <a href="isos.html">CATEGORÍAS ▼</a>
-                <ul class="dropdown-menu">
-                    <li><a href="isos.html">ACCIÓN / SURVIVAL</a></li>
-                    <li><a href="isos.html">RPG / AVENTURA</a></li>
-                    <li><a href="isos.html">CARRERAS / FIGHTING</a></li>
-                    <li><a href="isos.html">TODAS LAS ISOS</a></li>
-                </ul>
-            </li>
 
-            <li><a href="emuladores.html">EMULADORES</a></li>
-            <li><a href="bios.html">BIOS</a></li>
-        </ul>
-    </nav>
-</header>
-    <main>
-        <h2 class="section-title">[ SECCIÓN : EMULADORES ]</h2>
-        <div class="content-box">
-            <p>Espacio reservado para los ejecutables y núcleos de emulación optimizados para bajo consumo de recursos en PC.</p>
+<body>
+
+    <!-- NAVEGACIÓN -->
+
+    <header>
+
+        <div class="logo-container">
+            LEGACY<span>GAMING</span>
         </div>
+
+        <nav aria-label="Navegación principal">
+            <ul>
+
+                <li>
+                    <a href="index.html">INICIO</a>
+                </li>
+
+                <li>
+                    <a href="isos.html" aria-haspopup="true">
+                        CATEGORÍAS ▼
+                    </a>
+
+                    <ul class="dropdown-menu">
+                        <li><a href="isos.html">ACCIÓN / SURVIVAL</a></li>
+                        <li><a href="isos.html">RPG / AVENTURA</a></li>
+                        <li><a href="isos.html">CARRERAS / FIGHTING</a></li>
+                        <li><a href="isos.html">TODAS LAS ISOS</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="emuladores.html">EMULADORES</a>
+                </li>
+
+                <li>
+                    <a href="bios.html">BIOS</a>
+                </li>
+
+            </ul>
+        </nav>
+
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main>
+
+        <section class="page-banner">
+
+            <h1>LEGACY GAMING / EMULADORES PS1</h1>
+
+            <p>
+                Centro de emulación de PlayStation 1.
+                Explora las distintas opciones, versiones clásicas
+                y alternativas disponibles para PC y Android.
+            </p>
+
+        </section>
+
+        <h2 class="section-title">
+            [ SECCIÓN : EMULADORES ]
+        </h2>
+
+        <section class="emulator-grid">
+
+            <article class="emulator-card">
+
+                <span class="card-label">PC</span>
+
+                <h2>EMULADORES PARA PC</h2>
+
+                <p>
+                    Apartado destinado a los emuladores de
+                    PlayStation 1 para ordenadores, con sus
+                    diferentes versiones y opciones disponibles.
+                </p>
+
+            </article>
+
+            <article class="emulator-card">
+
+                <span class="card-label">VERSIONES CLÁSICAS</span>
+
+                <h2>EMULADORES ANTIGUOS</h2>
+
+                <p>
+                    Espacio reservado para recuperar y organizar
+                    versiones anteriores de los emuladores
+                    originales de PlayStation 1.
+                </p>
+
+            </article>
+
+            <article class="emulator-card">
+
+                <span class="card-label">ANDROID</span>
+
+                <h2>EMULADORES PARA ANDROID</h2>
+
+                <p>
+                    Apartado para las versiones destinadas
+                    a dispositivos Android y sus respectivos
+                    archivos de instalación APK.
+                </p>
+
+            </article>
+
+            <article class="emulator-card">
+
+                <span class="card-label">RECURSOS</span>
+
+                <h2>ARCHIVOS COMPLEMENTARIOS</h2>
+
+                <p>
+                    Organización de recursos y archivos
+                    relacionados con la configuración y
+                    funcionamiento de la emulación.
+                </p>
+
+            </article>
+
+        </section>
+
+        <section class="info-box">
+
+            <h2>[ INFORMACIÓN DEL REPOSITORIO ]</h2>
+
+            <p>
+                Los emuladores, sus versiones y los archivos
+                correspondientes se incorporarán progresivamente.
+                Para consultar los archivos BIOS de PlayStation 1,
+                visita la sección
+                <a href="bios.html">BIOS</a>.
+            </p>
+
+        </section>
+
     </main>
+
+    <footer>
+        LEGACY<span>GAMING</span> · BIBLIOTECA DIGITAL PLAYSTATION 1
+    </footer>
+
 </body>
 </html>
