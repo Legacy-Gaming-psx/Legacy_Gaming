@@ -1,302 +1,691 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Legacy Gaming - Catálogo de ISOs PS1</title>
-  
-  <!-- ESTILOS CSS INTEGRADOS PARA QUE TODO FUNCIONE EN UN SOLO LUGAR -->
-  <style>
-    /* Estilos generales del cuerpo */
-    body {
-      background-color: #0b0b0f;
-      color: #ffffff;
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050505">
 
-    /* Cabecera y menú horizontal */
-    .main-header {
-      width: 100%;
-      background-color: #0d0d11;
-      border-bottom: 1px solid #00ff66;
-      padding: 15px 30px;
-      box-sizing: border-box;
-    }
+    <title>Legacy Gaming - Catálogo PS1</title>
 
-    .nav-container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
+    <style>
+        :root {
+            --green: #00ff66;
+            --green-soft: rgba(0, 255, 102, 0.12);
+            --black: #050505;
+            --panel: #101014;
+            --white: #ffffff;
+            --gray: #b5b5b5;
+        }
 
-    .logo a {
-      color: #ffffff;
-      font-size: 1.3rem;
-      font-weight: 900;
-      text-decoration: none;
-      letter-spacing: 2px;
-    }
+        * {
+            box-sizing: border-box;
+        }
 
-    .nav-menu ul {
-      display: flex;
-      list-style: none;
-      gap: 25px;
-      margin: 0;
-      padding: 0;
-      align-items: center;
-    }
+        body {
+            background:
+                radial-gradient(ellipse at top, #102016 0%, transparent 55%),
+                var(--black);
+            color: var(--green);
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            min-height: 100vh;
+        }
 
-    .nav-menu a {
-      color: #00ff66;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: bold;
-    }
+        /* CABECERA */
 
-    .nav-menu a:hover {
-      color: #ffffff;
-      text-shadow: 0 0 8px #00ff66;
-    }
+        header {
+            background: rgba(0, 0, 0, 0.96);
+            border-bottom: 2px solid var(--green);
+            padding: 14px 25px;
 
-    /* Título de sección */
-    .section-title {
-      text-align: center;
-      margin: 30px 0 20px 0;
-      color: #00ff66;
-      letter-spacing: 1px;
-    }
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
 
-    /* Catálogo Grid */
-    .isos-catalog-section {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px;
-    }
+            position: sticky;
+            top: 0;
+            z-index: 1000;
 
-    .iso-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 25px;
-    }
+            box-shadow: 0 4px 18px rgba(0,255,102,0.10);
+        }
 
-    /* Tarjetas de juegos */
-    .iso-card {
-      background: #111116;
-      border: 1px solid #00ff66;
-      border-radius: 8px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
+        .logo-container {
+            color: var(--white);
+            font-size: 1.3em;
+            font-weight: bold;
+            letter-spacing: 2px;
+            white-space: nowrap;
+        }
 
-    .iso-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 0 15px rgba(0, 255, 102, 0.4);
-    }
+        .logo-container span {
+            color: var(--green);
+        }
 
-    /* Contenedor y control estricto de tamaño de imagen */
-    .card-image-container {
-      width: 100%;
-      height: 280px; /* Altura fija para evitar que se expanda de más */
-      background-color: #050505;
-      overflow: hidden;
-      border-bottom: 1px solid rgba(0, 255, 102, 0.2);
-    }
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0;
+            padding: 0;
+        }
 
-    .iso-cover {
-      width: 100%;
-      height: 100%;
-      object-fit: cover; /* Ajusta la carátula sin deformarla */
-      transition: transform 0.3s ease;
-    }
+        nav ul li {
+            position: relative;
+        }
 
-    .iso-card:hover .iso-cover {
-      transform: scale(1.03);
-    }
+        nav ul li a {
+            display: block;
+            color: var(--green);
+            text-decoration: none;
+            font-size: 0.85em;
+            font-weight: bold;
+            padding: 9px 12px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            transition: 0.25s;
+        }
 
-    .card-content {
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
+        nav ul li a:hover,
+        nav ul li a:focus-visible {
+            border-color: var(--green);
+            background: var(--green-soft);
+            color: var(--white);
+            outline: none;
+        }
 
-    .game-title {
-      color: #ffffff;
-      font-size: 1.1rem;
-      margin: 0 0 10px 0;
-      font-weight: 700;
-    }
+        /* SUBMENÚ */
 
-    .language-tags {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
 
-    .tag {
-      font-size: 0.75rem;
-      padding: 3px 8px;
-      border-radius: 4px;
-      font-weight: bold;
-      text-transform: uppercase;
-    }
+            min-width: 210px;
+            padding: 7px 0;
 
-    .lang-es {
-      background-color: rgba(0, 255, 102, 0.15);
-      color: #00ff66;
-      border: 1px solid #00ff66;
-    }
+            background: #080808;
+            border: 1px solid var(--green);
+            border-radius: 5px;
 
-    .lang-en {
-      background-color: rgba(0, 229, 255, 0.15);
-      color: #00e5ff;
-      border: 1px solid #00e5ff;
-    }
+            box-shadow: 0 8px 22px rgba(0,255,102,0.18);
+            z-index: 1100;
+        }
 
-    .game-desc {
-      color: #a0a0a0;
-      font-size: 0.85rem;
-      line-height: 1.4;
-      margin-bottom: 15px;
-      flex-grow: 1;
-    }
+        nav ul li:hover > .dropdown-menu,
+        nav ul li:focus-within > .dropdown-menu {
+            display: block;
+        }
 
-    .download-btn {
-      display: block;
-      text-align: center;
-      background-color: #00ff66;
-      color: #000000;
-      text-decoration: none;
-      padding: 10px;
-      font-weight: bold;
-      border-radius: 4px;
-      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-    }
+        .dropdown-menu li a {
+            padding: 11px 15px;
+            font-size: 0.78em;
+            border: none;
+            border-radius: 0;
+            white-space: nowrap;
+        }
 
-    .download-btn:hover {
-      background-color: #ffffff;
-      color: #000000;
-      box-shadow: 0 0 10px #ffffff;
-    }
-  </style>
+        .dropdown-menu li a:hover {
+            background: var(--green);
+            color: #000;
+        }
+
+        /* CONTENIDO */
+
+        main {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 35px 25px;
+        }
+
+        .catalog-banner {
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(0,255,102,0.09),
+                    rgba(0,0,0,0.95) 65%
+                );
+
+            border: 1px solid var(--green);
+            border-radius: 9px;
+            padding: 30px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+
+            box-shadow: 0 0 20px rgba(0,255,102,0.08);
+        }
+
+        .catalog-banner h1 {
+            color: var(--white);
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            letter-spacing: 2px;
+            margin: 0 0 12px;
+        }
+
+        .catalog-banner p {
+            color: var(--gray);
+            line-height: 1.6;
+            font-size: 0.9em;
+            margin: 0;
+        }
+
+        .section-title {
+            color: var(--green);
+            text-align: left;
+            font-size: 1.2em;
+            letter-spacing: 2px;
+
+            border-bottom: 1px solid var(--green);
+            padding-bottom: 12px;
+            margin: 35px 0 25px;
+        }
+
+        /* CATÁLOGO */
+
+        .iso-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 23px;
+        }
+
+        .iso-card {
+            background: var(--panel);
+            border: 1px solid rgba(0,255,102,0.65);
+            border-radius: 8px;
+            overflow: hidden;
+
+            display: flex;
+            flex-direction: column;
+
+            min-width: 0;
+            transition: 0.3s ease;
+        }
+
+        .iso-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--white);
+            box-shadow: 0 0 18px rgba(0,255,102,0.2);
+        }
+
+        /* CARÁTULAS */
+
+        .card-image-container {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            background: #050505;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(0,255,102,0.25);
+        }
+
+        .iso-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .iso-card:hover .iso-cover {
+            transform: scale(1.04);
+        }
+
+        /* INFORMACIÓN */
+
+        .card-content {
+            padding: 17px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .game-title {
+            color: var(--white);
+            font-size: 1.05rem;
+            line-height: 1.4;
+            margin: 0 0 12px;
+        }
+
+        .language-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 12px;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            padding: 5px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .lang-es {
+            background: rgba(0,255,102,0.12);
+            color: var(--green);
+            border: 1px solid var(--green);
+        }
+
+        .lang-en {
+            background: rgba(0,229,255,0.12);
+            color: #00e5ff;
+            border: 1px solid #00e5ff;
+        }
+
+        .game-desc {
+            color: var(--gray);
+            font-size: 0.83rem;
+            line-height: 1.65;
+            margin: 0 0 18px;
+            flex-grow: 1;
+        }
+
+        /* BOTÓN */
+
+        .download-btn {
+            display: block;
+            text-align: center;
+
+            background: var(--green);
+            color: #000;
+
+            text-decoration: none;
+            padding: 12px 10px;
+            font-weight: bold;
+            font-size: 0.85em;
+            border-radius: 4px;
+
+            transition: 0.25s;
+        }
+
+        .download-btn:hover {
+            background: var(--white);
+            box-shadow: 0 0 12px var(--white);
+        }
+
+        /* PIE */
+
+        footer {
+            margin-top: 45px;
+            padding: 22px 15px;
+            border-top: 1px solid rgba(0,255,102,0.4);
+            text-align: center;
+            color: #777;
+            font-size: 0.78em;
+        }
+
+        footer span {
+            color: var(--green);
+        }
+
+        /* TABLETS */
+
+        @media (max-width: 900px) {
+            header {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .iso-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* TELÉFONOS */
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                padding: 14px 10px;
+                gap: 12px;
+            }
+
+            nav {
+                width: 100%;
+            }
+
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+
+            nav ul li a {
+                padding: 9px 8px;
+                font-size: 0.76em;
+            }
+
+            main {
+                padding: 22px 12px;
+            }
+
+            .catalog-banner {
+                padding: 25px 14px;
+            }
+
+            .iso-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .card-content {
+                padding: 11px;
+            }
+
+            .game-title {
+                font-size: 0.88rem;
+            }
+
+            .game-desc {
+                font-size: 0.76rem;
+            }
+
+            .tag {
+                font-size: 0.62rem;
+                padding: 4px 5px;
+            }
+
+            .download-btn {
+                font-size: 0.72em;
+                padding: 10px 5px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+
+    </style>
 </head>
+
 <body>
 
-  <!-- CABECERA Y MENÚ -->
-  <header class="main-header">
-    <div class="nav-container">
-      <div class="logo">
-        <a href="index.html">LEGACYGAMING</a>
-      </div>
-      <nav class="nav-menu">
-        <ul>
-          <li><a href="index.html">INICIO</a></li>
-          <li><a href="#">CATEGORÍAS ▾</a></li>
-          <li><a href="#">EMULADORES</a></li>
-          <li><a href="#">BIOS</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+    <!-- NAVEGACIÓN UNIFICADA -->
 
-  <!-- CONTENIDO: CATÁLOGO DE ISOs -->
-  <main class="main-content">
-    <div class="section-title">
-      <h2>[ CATÁLOGO_PS1 : ARCHIVO PRINCIPAL ]</h2>
-    </div>
+    <header>
 
-    <section class="isos-catalog-section">
-      <div class="iso-grid">
-
-        <!-- Tarjeta 1: Resident Evil Survivor -->
-        <div class="iso-card">
-          <div class="card-image-container">
-            <img src="https://i.pinimg.com/736x/6e/72/0d/6e720d19576d2b3ee93e1c7063d0f704.jpg" alt="Resident Evil Survivor PS1" class="iso-cover">
-          </div>
-          <div class="card-content">
-            <h3 class="game-title">Resident Evil Survivor</h3>
-            <div class="language-tags">
-              <span class="tag lang-es">Español</span>
-              <span class="tag lang-en">Inglés</span>
-            </div>
-            <p class="game-desc">Perspectiva en primera persona en la isla Sheena. Survival horror clásico con disparo directo.</p>
-            <a href="TU_ENLACE_MEDIAFIRE_AQUI" target="_blank" class="download-btn">Descargar ISO</a>
-          </div>
+        <div class="logo-container">
+            LEGACY<span>GAMING</span>
         </div>
 
-        <!-- Tarjeta 2: Resident Evil 1.5 -->
-        <div class="iso-card">
-          <div class="card-image-container">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_oivPCSlv7Nfw29rpBTVxtSZY6jMEavxlsxH-x_8NHQ&s=10" alt="Resident Evil 1.5" class="iso-cover">
-          </div>
-          <div class="card-content">
-            <h3 class="game-title">Resident Evil 1.5 (Biohazard)</h3>
-            <div class="language-tags">
-              <span class="tag lang-es">Español</span>
-              <span class="tag lang-en">Inglés</span>
-            </div>
-            <p class="game-desc">El prototipo cancelado no oficial con Elza Walker y León S. Kennedy en la comisaría RPD original.</p>
-            <a href="TU_ENLACE_MEDIAFIRE_AQUI" target="_blank" class="download-btn">Descargar ISO</a>
-          </div>
-        </div>
+        <nav aria-label="Navegación principal">
+            <ul>
 
-        <!-- Tarjeta 3: Resident Evil 2 (León) -->
-        <div class="iso-card">
-          <div class="card-image-container">
-            <img src="https://i.pinimg.com/736x/5e/0b/ce/5e0bcefc69310da1bc8a253ca9a00854.jpg" alt="Resident Evil 2 Disco Leon" class="iso-cover">
-          </div>
-          <div class="card-content">
-            <h3 class="game-title">Resident Evil 2 (Disco León)</h3>
-            <div class="language-tags">
-              <span class="tag lang-es">Español</span>
-              <span class="tag lang-en">Inglés</span>
-            </div>
-            <p class="game-desc">Escenario A/B con León S. Kennedy abriéndose paso en Raccoon City infestada.</p>
-            <a href="TU_ENLACE_MEDIAFIRE_AQUI" target="_blank" class="download-btn">Descargar ISO</a>
-          </div>
-        </div>
+                <li>
+                    <a href="index.html">INICIO</a>
+                </li>
 
-        <!-- Tarjeta 4: Resident Evil 2 (Claire) -->
-        <div class="iso-card">
-          <div class="card-image-container">
-            <img src="https://i.pinimg.com/736x/5e/0b/ce/5e0bcefc69310da1bc8a253ca9a00854.jpg" alt="Resident Evil 2 Disco Claire" class="iso-cover">
-          </div>
-          <div class="card-content">
-            <h3 class="game-title">Resident Evil 2 (Disco Claire)</h3>
-            <div class="language-tags">
-              <span class="tag lang-es">Español</span>
-              <span class="tag lang-en">Inglés</span>
-            </div>
-            <p class="game-desc">Escenario A/B con Claire Redfield buscando a su hermano Chris en medio del brote biológico.</p>
-            <a href="TU_ENLACE_MEDIAFIRE_AQUI" target="_blank" class="download-btn">Descargar ISO</a>
-          </div>
-        </div>
+                <li>
+                    <a href="isos.html" aria-haspopup="true">
+                        CATEGORÍAS ▼
+                    </a>
 
-        <!-- Tarjeta 5: Resident Evil 3 -->
-        <div class="iso-card">
-          <div class="card-image-container">
-            <img src="https://phantom-marca.unidadeditorial.es/c6254c8db334703d1d9e9e9ffdb97c34/resize/640/assets/multimedia/imagenes/2021/03/22/16164105658959.jpg" alt="Resident Evil 3 Nemesis" class="iso-cover">
-          </div>
-          <div class="card-content">
-            <h3 class="game-title">Resident Evil 3: Nemesis</h3>
-            <div class="language-tags">
-              <span class="tag lang-es">Español</span>
-              <span class="tag lang-en">Inglés</span>
-            </div>
-            <p class="game-desc">Jill Valentine intenta escapar de Raccoon City mientras es acechada por la bioarma Nemesis.</p>
-            <a href="TU_ENLACE_MEDIAFIRE_AQUI" target="_blank" class="download-btn">Descargar ISO</a>
-          </div>
-        </div>
+                    <ul class="dropdown-menu">
+                        <li><a href="isos.html">ACCIÓN / SURVIVAL</a></li>
+                        <li><a href="isos.html">RPG / AVENTURA</a></li>
+                        <li><a href="isos.html">CARRERAS / FIGHTING</a></li>
+                        <li><a href="isos.html">TODAS LAS ISOS</a></li>
+                    </ul>
+                </li>
 
-      </div>
-    </section>
-  </main>
+                <li>
+                    <a href="emuladores.html">EMULADORES</a>
+                </li>
+
+                <li>
+                    <a href="bios.html">BIOS</a>
+                </li>
+
+            </ul>
+        </nav>
+
+    </header>
+
+    <!-- CATÁLOGO -->
+
+    <main>
+
+        <section class="catalog-banner">
+
+            <h1>LEGACY GAMING / PLAYSTATION 1</h1>
+
+            <p>
+                Biblioteca digital de videojuegos clásicos.
+                Explora las carátulas, idiomas y títulos
+                disponibles para PlayStation 1.
+            </p>
+
+        </section>
+
+        <h2 class="section-title">
+            [ CATÁLOGO_PS1 : ARCHIVO PRINCIPAL ]
+        </h2>
+
+        <section class="isos-catalog-section">
+
+            <div class="iso-grid">
+
+                <!-- RESIDENT EVIL SURVIVOR -->
+
+                <article class="iso-card">
+
+                    <div class="card-image-container">
+                        <img
+                            src="https://i.pinimg.com/736x/6e/72/0d/6e720d19576d2b3ee93e1c7063d0f704.jpg"
+                            alt="Resident Evil Survivor PS1"
+                            class="iso-cover"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="card-content">
+
+                        <h3 class="game-title">
+                            Resident Evil Survivor
+                        </h3>
+
+                        <div class="language-tags">
+                            <span class="tag lang-es">Español</span>
+                            <span class="tag lang-en">Inglés</span>
+                        </div>
+
+                        <p class="game-desc">
+                            Perspectiva en primera persona en la isla
+                            Sheena. Survival horror clásico con disparo directo.
+                        </p>
+
+                        <a
+                            href="TU_ENLACE_MEDIAFIRE_AQUI"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="download-btn"
+                        >
+                            Descargar ISO
+                        </a>
+
+                    </div>
+                </article>
+
+                <!-- RESIDENT EVIL 1.5 -->
+
+                <article class="iso-card">
+
+                    <div class="card-image-container">
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_oivPCSlv7Nfw29rpBTVxtSZY6jMEavxlsxH-x_8NHQ&s=10"
+                            alt="Resident Evil 1.5"
+                            class="iso-cover"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="card-content">
+
+                        <h3 class="game-title">
+                            Resident Evil 1.5 (Biohazard)
+                        </h3>
+
+                        <div class="language-tags">
+                            <span class="tag lang-es">Español</span>
+                            <span class="tag lang-en">Inglés</span>
+                        </div>
+
+                        <p class="game-desc">
+                            Prototipo no oficial con Elza Walker
+                            y León S. Kennedy en la comisaría RPD original.
+                        </p>
+
+                        <a
+                            href="TU_ENLACE_MEDIAFIRE_AQUI"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="download-btn"
+                        >
+                            Descargar ISO
+                        </a>
+
+                    </div>
+                </article>
+
+                <!-- RESIDENT EVIL 2 LEÓN -->
+
+                <article class="iso-card">
+
+                    <div class="card-image-container">
+                        <img
+                            src="https://i.pinimg.com/736x/5e/0b/ce/5e0bcefc69310da1bc8a253ca9a00854.jpg"
+                            alt="Resident Evil 2 Disco Leon"
+                            class="iso-cover"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="card-content">
+
+                        <h3 class="game-title">
+                            Resident Evil 2 (Disco León)
+                        </h3>
+
+                        <div class="language-tags">
+                            <span class="tag lang-es">Español</span>
+                            <span class="tag lang-en">Inglés</span>
+                        </div>
+
+                        <p class="game-desc">
+                            Escenario A/B con León S. Kennedy
+                            abriéndose paso en Raccoon City infestada.
+                        </p>
+
+                        <a
+                            href="TU_ENLACE_MEDIAFIRE_AQUI"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="download-btn"
+                        >
+                            Descargar ISO
+                        </a>
+
+                    </div>
+                </article>
+
+                <!-- RESIDENT EVIL 2 CLAIRE -->
+
+                <article class="iso-card">
+
+                    <div class="card-image-container">
+                        <img
+                            src="https://i.pinimg.com/736x/5e/0b/ce/5e0bcefc69310da1bc8a253ca9a00854.jpg"
+                            alt="Resident Evil 2 Disco Claire"
+                            class="iso-cover"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="card-content">
+
+                        <h3 class="game-title">
+                            Resident Evil 2 (Disco Claire)
+                        </h3>
+
+                        <div class="language-tags">
+                            <span class="tag lang-es">Español</span>
+                            <span class="tag lang-en">Inglés</span>
+                        </div>
+
+                        <p class="game-desc">
+                            Escenario A/B con Claire Redfield
+                            buscando a su hermano Chris en medio del brote biológico.
+                        </p>
+
+                        <a
+                            href="TU_ENLACE_MEDIAFIRE_AQUI"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="download-btn"
+                        >
+                            Descargar ISO
+                        </a>
+
+                    </div>
+                </article>
+
+                <!-- RESIDENT EVIL 3 -->
+
+                <article class="iso-card">
+
+                    <div class="card-image-container">
+                        <img
+                            src="https://phantom-marca.unidadeditorial.es/c6254c8db334703d1d9e9e9ffdb97c34/resize/640/assets/multimedia/imagenes/2021/03/22/16164105658959.jpg"
+                            alt="Resident Evil 3 Nemesis"
+                            class="iso-cover"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="card-content">
+
+                        <h3 class="game-title">
+                            Resident Evil 3: Nemesis
+                        </h3>
+
+                        <div class="language-tags">
+                            <span class="tag lang-es">Español</span>
+                            <span class="tag lang-en">Inglés</span>
+                        </div>
+
+                        <p class="game-desc">
+                            Jill Valentine intenta escapar de Raccoon City
+                            mientras es acechada por la bioarma Nemesis.
+                        </p>
+
+                        <a
+                            href="TU_ENLACE_MEDIAFIRE_AQUI"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="download-btn"
+                        >
+                            Descargar ISO
+                        </a>
+
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        LEGACY<span>GAMING</span> · BIBLIOTECA DIGITAL PLAYSTATION 1
+    </footer>
 
 </body>
 </html>
