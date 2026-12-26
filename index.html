@@ -3,295 +3,583 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#050505">
+    <meta name="description" content="Legacy Gaming - Biblioteca digital de PlayStation 1, emuladores y recursos retro.">
+
     <title>Legacy Gaming - Hub Principal</title>
+
     <style>
-        body {
-            background-color: #050505;
-            color: #00ff66;
-            font-family: 'Courier New', Courier, monospace;
-            margin: 0;
-            padding: 0;
+        /* =================================
+           CONFIGURACIÓN GENERAL
+        ================================= */
+
+        :root {
+            --green: #00ff66;
+            --green-soft: rgba(0, 255, 102, 0.12);
+            --black: #050505;
+            --panel: #101014;
+            --white: #ffffff;
+            --gray: #b5b5b5;
         }
 
-        /* NAVEGACIÓN SUPERIOR CON MENÚ DESPLEGABLE */
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background:
+                radial-gradient(ellipse at top, #102016 0%, transparent 55%),
+                var(--black);
+
+            color: var(--green);
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* =================================
+           CABECERA Y NAVEGACIÓN
+        ================================= */
+
         header {
-            background: rgba(0, 0, 0, 0.95);
-            border-bottom: 2px solid #00ff66;
-            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.96);
+            border-bottom: 2px solid var(--green);
+
+            padding: 14px 25px;
+
             display: flex;
             justify-content: space-between;
             align-items: center;
+
             position: sticky;
             top: 0;
             z-index: 1000;
+
+            box-shadow: 0 4px 18px rgba(0, 255, 102, 0.10);
         }
 
         .logo-container {
             font-weight: bold;
-            font-size: 1.2em;
-            color: #fff;
+            font-size: 1.3em;
+            color: var(--white);
             letter-spacing: 2px;
+            white-space: nowrap;
         }
 
         .logo-container span {
-            color: #00ff66;
+            color: var(--green);
         }
 
         nav ul {
             list-style: none;
             display: flex;
-            gap: 15px;
+            align-items: center;
+            gap: 12px;
             margin: 0;
             padding: 0;
-            align-items: center;
         }
 
         nav ul li {
-            position: relative; /* Permite posicionar el submenú exactamente debajo */
+            position: relative;
         }
 
         nav ul li a {
-            color: #00ff66;
+            display: block;
+            color: var(--green);
             text-decoration: none;
             font-weight: bold;
             font-size: 0.85em;
-            padding: 8px 12px;
+            padding: 9px 12px;
             border: 1px solid transparent;
-            transition: 0.3s;
-            display: block;
+            border-radius: 4px;
+            transition: 0.25s ease;
         }
 
-        nav ul li a:hover {
-            border: 1px solid #00ff66;
-            background: rgba(0, 255, 102, 0.1);
-            border-radius: 3px;
+        nav ul li a:hover,
+        nav ul li a:focus-visible {
+            border-color: var(--green);
+            background: var(--green-soft);
+            color: var(--white);
+            outline: none;
         }
 
-        /* SUBMENÚ DESPLEGABLE (DROPDOWN) */
-        nav ul li .dropdown-menu {
+        /* =================================
+           MENÚ DESPLEGABLE
+        ================================= */
+
+        .dropdown-menu {
             display: none;
             position: absolute;
             top: 100%;
             left: 0;
-            background: rgba(5, 5, 5, 0.98);
-            border: 1px solid #00ff66;
-            min-width: 190px;
-            box-shadow: 0 5px 15px rgba(0, 255, 102, 0.2);
+
+            min-width: 210px;
+            padding: 7px 0;
+
+            background: #080808;
+            border: 1px solid var(--green);
+            border-radius: 5px;
+
+            box-shadow: 0 8px 22px rgba(0, 255, 102, 0.18);
             z-index: 1100;
-            padding: 5px 0;
-            list-style: none;
         }
 
-        /* Mostrar el menú desplegable al pasar el cursor sobre CATEGORÍAS */
-        nav ul li:hover .dropdown-menu {
+        nav ul li:hover > .dropdown-menu,
+        nav ul li:focus-within > .dropdown-menu {
             display: block;
         }
 
-        nav ul li .dropdown-menu li {
-            width: 100%;
-        }
-
-        nav ul li .dropdown-menu li a {
-            padding: 8px 15px;
+        .dropdown-menu li a {
+            padding: 11px 15px;
+            font-size: 0.78em;
             white-space: nowrap;
             border: none;
-            font-size: 0.8em;
             border-radius: 0;
         }
 
-        nav ul li .dropdown-menu li a:hover {
-            background: #00ff66;
+        .dropdown-menu li a:hover {
+            background: var(--green);
             color: #000;
         }
 
-        /* CONTENIDO PRINCIPAL */
+        /* =================================
+           CONTENIDO PRINCIPAL
+        ================================= */
+
         main {
-            padding: 30px 20px;
-            max-width: 1100px;
+            width: 100%;
+            max-width: 1200px;
             margin: 0 auto;
+            padding: 45px 25px;
         }
 
+        /* =================================
+           BANNER PRINCIPAL
+        ================================= */
+
         .hero-banner {
-            background: rgba(0, 0, 0, 0.75);
-            border: 1px solid #00ff66;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 0 15px rgba(0, 255, 102, 0.15);
-            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(0, 255, 102, 0.09),
+                    rgba(0, 0, 0, 0.95) 65%
+                );
+
+            border: 1px solid var(--green);
+            border-radius: 10px;
+
+            padding: 55px 25px;
+            margin-bottom: 40px;
+
             text-align: center;
+
+            box-shadow:
+                0 0 25px rgba(0, 255, 102, 0.10),
+                inset 0 0 30px rgba(0, 255, 102, 0.025);
         }
 
         .hero-banner h1 {
-            color: #fff;
-            font-size: 2em;
-            margin-bottom: 10px;
-            letter-spacing: 2px;
+            color: var(--white);
+            font-size: clamp(1.7rem, 4vw, 2.8rem);
+            margin: 0 0 18px;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px rgba(0, 255, 102, 0.4);
         }
 
         .hero-banner p {
-            color: #00ff66;
-            font-size: 1.05em;
-            max-width: 750px;
-            margin: 0 auto 25px auto;
-            line-height: 1.5;
+            color: #c5c5c5;
+            font-size: 1em;
+            max-width: 760px;
+            margin: 0 auto 28px;
+            line-height: 1.8;
         }
 
         .btn-main-access {
             display: inline-block;
-            padding: 12px 25px;
-            background: #00ff66;
+            padding: 14px 25px;
+
+            background: var(--green);
             color: #000;
+
             text-decoration: none;
             font-weight: bold;
-            font-size: 1em;
-            border-radius: 4px;
-            transition: 0.3s;
+            font-size: 0.9em;
+
+            border-radius: 5px;
+            transition: 0.25s ease;
         }
 
         .btn-main-access:hover {
-            background: #fff;
-            box-shadow: 0 0 10px #fff;
+            background: var(--white);
+            box-shadow: 0 0 18px var(--green);
+            transform: translateY(-3px);
         }
 
-        /* GRID DE CATEGORÍAS */
+        /* =================================
+           CATEGORÍAS
+        ================================= */
+
+        .categories-heading {
+            color: var(--white);
+            font-size: 1.35em;
+            letter-spacing: 2px;
+            border-bottom: 1px solid var(--green);
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+        }
+
         .categories-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
         }
 
         .category-card {
-            background: rgba(0, 0, 0, 0.65);
-            border: 1px solid #00ff66;
-            padding: 20px;
-            border-radius: 6px;
-            transition: 0.3s;
+            background: var(--panel);
+            border: 1px solid rgba(0, 255, 102, 0.65);
+            border-radius: 8px;
+
+            padding: 23px;
+
+            display: flex;
+            flex-direction: column;
+
+            min-width: 0;
+            transition: 0.3s ease;
         }
 
         .category-card:hover {
-            border-color: #fff;
-            box-shadow: 0 0 10px rgba(0, 255, 102, 0.3);
+            transform: translateY(-5px);
+            border-color: var(--white);
+            box-shadow: 0 0 18px rgba(0, 255, 102, 0.18);
         }
 
         .category-card h3 {
-            color: #fff;
-            margin-top: 0;
-            font-size: 1.1em;
-            border-bottom: 1px solid #00ff66;
-            padding-bottom: 8px;
+            color: var(--white);
+            font-size: 1.05em;
             letter-spacing: 1px;
+
+            margin: 0 0 15px;
+            padding-bottom: 12px;
+
+            border-bottom: 1px solid var(--green);
         }
 
         .category-card p {
-            font-size: 0.85em;
-            color: #cccccc;
-            line-height: 1.4;
-            margin-bottom: 15px;
+            color: var(--gray);
+            font-size: 0.88em;
+            line-height: 1.7;
+            margin: 0 0 18px;
         }
 
         .genre-tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 15px;
+            gap: 8px;
+            margin-bottom: 22px;
         }
 
         .genre-tag {
-            background: rgba(0, 255, 102, 0.1);
-            border: 1px solid #00ff66;
-            color: #00ff66;
-            font-size: 0.75em;
-            padding: 3px 6px;
-            border-radius: 3px;
+            background: var(--green-soft);
+            border: 1px solid rgba(0, 255, 102, 0.55);
+            color: var(--green);
+
+            font-size: 0.73em;
+            padding: 6px 9px;
+            border-radius: 4px;
         }
 
         .category-card a.cat-btn {
-            display: inline-block;
-            padding: 6px 12px;
-            background: rgba(0, 0, 0, 0.9);
-            border: 1px solid #00ff66;
-            color: #00ff66;
+            display: block;
+            text-align: center;
+            margin-top: auto;
+
+            padding: 11px;
+
+            background: transparent;
+            border: 1px solid var(--green);
+            border-radius: 4px;
+
+            color: var(--green);
             text-decoration: none;
             font-weight: bold;
-            font-size: 0.85em;
-            border-radius: 3px;
-            transition: 0.3s;
+            font-size: 0.82em;
+
+            transition: 0.25s ease;
         }
 
         .category-card a.cat-btn:hover {
-            background: #00ff66;
+            background: var(--green);
             color: #000;
         }
+
+        /* =================================
+           PIE DE PÁGINA
+        ================================= */
+
+        footer {
+            margin-top: 50px;
+            padding: 22px 15px;
+
+            border-top: 1px solid rgba(0, 255, 102, 0.4);
+
+            text-align: center;
+            color: #777;
+            font-size: 0.78em;
+        }
+
+        footer span {
+            color: var(--green);
+        }
+
+        /* =================================
+           TABLETS
+        ================================= */
+
+        @media (max-width: 900px) {
+
+            header {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+        /* =================================
+           TELÉFONOS
+        ================================= */
+
+        @media (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                padding: 14px 10px;
+                gap: 12px;
+            }
+
+            .logo-container {
+                font-size: 1.2em;
+            }
+
+            nav {
+                width: 100%;
+            }
+
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+
+            nav ul li a {
+                padding: 9px 8px;
+                font-size: 0.76em;
+            }
+
+            .dropdown-menu {
+                min-width: 190px;
+            }
+
+            main {
+                padding: 25px 14px;
+            }
+
+            .hero-banner {
+                padding: 38px 17px;
+                margin-bottom: 30px;
+            }
+
+            .hero-banner p {
+                font-size: 0.88em;
+            }
+
+            .btn-main-access {
+                width: 100%;
+                padding: 14px 10px;
+                font-size: 0.82em;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .category-card {
+                padding: 19px;
+            }
+
+        }
+
+        /* RESPETO A USUARIOS QUE REDUCEN ANIMACIONES */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+
     </style>
 </head>
+
 <body>
 
     <header>
-        <div class="logo-container">LEGACY<span>GAMING</span></div>
-        <nav>
+
+        <div class="logo-container">
+            LEGACY<span>GAMING</span>
+        </div>
+
+        <nav aria-label="Navegación principal">
+
             <ul>
-                <li><a href="index.html">INICIO</a></li>
-                
-                <!-- MENÚ DESPLEGABLE UNIFICADO -->
+
                 <li>
-                    <a href="isos.html">CATEGORÍAS ▼</a>
+                    <a href="index.html" aria-current="page">INICIO</a>
+                </li>
+
+                <li>
+                    <a href="isos.html" aria-haspopup="true">
+                        CATEGORÍAS ▼
+                    </a>
+
                     <ul class="dropdown-menu">
                         <li><a href="isos.html">ACCIÓN / SURVIVAL</a></li>
                         <li><a href="isos.html">RPG / AVENTURA</a></li>
                         <li><a href="isos.html">CARRERAS / FIGHTING</a></li>
                         <li><a href="isos.html">TODAS LAS ISOS</a></li>
                     </ul>
+
                 </li>
 
-                <li><a href="emuladores.html">EMULADORES</a></li>
-                <li><a href="bios.html">BIOS</a></li>
+                <li>
+                    <a href="emuladores.html">EMULADORES</a>
+                </li>
+
+                <li>
+                    <a href="bios.html">BIOS</a>
+                </li>
+
             </ul>
+
         </nav>
+
     </header>
 
     <main>
+
         <section class="hero-banner">
+
             <h1>LEGACY_GAMING_HUB</h1>
-            <p>Tu plataforma de acceso directo a emulación, archivos ISO y recursos de preservación digital. Navegación liviana, sin acortadores molestos y optimizada para máxima velocidad.</p>
-            <a href="isos.html" class="btn-main-access">EXPLORAR CATÁLOGO ISOS PS1 &raquo;</a>
+
+            <p>
+                Tu plataforma de acceso directo a emulación,
+                archivos ISO y recursos de preservación digital.
+                Navegación liviana, sin acortadores molestos
+                y optimizada para máxima velocidad.
+            </p>
+
+            <a href="isos.html" class="btn-main-access">
+                EXPLORAR CATÁLOGO ISOS PS1 »
+            </a>
+
         </section>
 
+        <h2 class="categories-heading">
+            [ EXPLORAR CATEGORÍAS ]
+        </h2>
+
         <section class="categories-grid">
+
             <div class="category-card">
+
                 <h3>[ ACTION & SURVIVAL ]</h3>
-                <p>Títulos de tensión, supervivencia y combate táctico orientados a la acción clásica.</p>
+
+                <p>
+                    Títulos de tensión, supervivencia y combate
+                    táctico orientados a la acción clásica.
+                </p>
+
                 <div class="genre-tags">
                     <span class="genre-tag">Resident Evil</span>
                     <span class="genre-tag">Dino Crisis</span>
                     <span class="genre-tag">Silent Hill</span>
                 </div>
-                <a href="isos.html" class="cat-btn">VER CATÁLOGOS &rarr;</a>
+
+                <a href="isos.html" class="cat-btn">
+                    VER CATÁLOGOS →
+                </a>
+
             </div>
 
             <div class="category-card">
+
                 <h3>[ RPG & AVENTURA ]</h3>
-                <p>Epopeyas de rol, exploración de mundos y grandes historias de la era retro.</p>
+
+                <p>
+                    Epopeyas de rol, exploración de mundos
+                    y grandes historias de la era retro.
+                </p>
+
                 <div class="genre-tags">
                     <span class="genre-tag">Final Fantasy</span>
                     <span class="genre-tag">Chrono Cross</span>
                     <span class="genre-tag">Castlevania</span>
                 </div>
-                <a href="isos.html" class="cat-btn">VER CATÁLOGOS &rarr;</a>
+
+                <a href="isos.html" class="cat-btn">
+                    VER CATÁLOGOS →
+                </a>
+
             </div>
 
             <div class="category-card">
+
                 <h3>[ CARRERAS & FIGHTING ]</h3>
-                <p>Velocidad en pistas y enfrentamientos directos en combates arcade de alta intensidad.</p>
+
+                <p>
+                    Velocidad en pistas y enfrentamientos
+                    directos en combates arcade de alta intensidad.
+                </p>
+
                 <div class="genre-tags">
                     <span class="genre-tag">Tekken 3</span>
                     <span class="genre-tag">Gran Turismo</span>
                     <span class="genre-tag">Ridge Racer</span>
                 </div>
-                <a href="isos.html" class="cat-btn">VER CATÁLOGOS &rarr;</a>
+
+                <a href="isos.html" class="cat-btn">
+                    VER CATÁLOGOS →
+                </a>
+
             </div>
+
         </section>
+
     </main>
+
+    <footer>
+        LEGACY<span>GAMING</span> · BIBLIOTECA DIGITAL PLAYSTATION 1
+    </footer>
 
 </body>
 </html>
